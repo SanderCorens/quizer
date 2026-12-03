@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>Quizkaarten — oefenen op jouw tempo</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="onderwerpen/bourgondiers.js"></script>
+  <script defer src="onderwerpen/actua.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Quizkaarten, naar het begin">
+      <span class="brand-icon" aria-hidden="true">✦</span>
+      <span>quizkaarten<span class="brand-dot">.</span></span>
+    </a>
+    <span class="topbar-note">EEN BEETJE BETER, ELKE DAG</span>
+  </header>
+
+  <main>
+    <section id="onderwerpen-scherm" class="screen">
+      <div class="intro">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> KLAAR OM TE OEFENEN?</p>
+        <h1>Kennis blijft beter<br><em>als je ermee speelt.</em></h1>
+        <p class="intro-text">Een vraag, een antwoord, een klein beetje slimmer. Kies een onderwerp en ontdek wat je al weet.</p>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <p class="section-number">01 / KIES JE ONDERWERP</p>
+          <h2>Waar duik je vandaag in?</h2>
+        </div>
+        <span class="heading-detail">NEEM JE TIJD <span aria-hidden="true">↗</span></span>
+      </div>
+      <div id="onderwerpen" class="topic-grid"></div>
+      <p id="foutmelding" class="error" role="alert" hidden></p>
+
+      <div class="how-it-works">
+        <span class="how-icon" aria-hidden="true">↻</span>
+        <p><strong>Zo werkt het</strong><br>Lees de vraag, draai de kaart om en ga verder op jouw tempo.</p>
+        <span class="how-decoration" aria-hidden="true">✳</span>
+      </div>
+    </section>
+
+    <section id="quiz-scherm" class="screen quiz-screen" hidden>
+      <button id="terug" class="back-button" type="button"><span aria-hidden="true">←</span> Alle onderwerpen</button>
+      <div class="quiz-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> AAN HET OEFENEN</p>
+          <h1 id="onderwerp-titel"></h1>
+          <p class="quiz-subtitle">Denk even na. Je kunt de kaart omdraaien wanneer je klaar bent.</p>
+        </div>
+        <div class="progress-label"><span>JE VOORTGANG</span><strong id="voortgang"></strong></div>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div id="voortgang-balk"></div></div>
+
+      <button id="kaart" class="flashcard" type="button" aria-label="Toon het antwoord">
+        <span class="card-top"><span id="kaart-label">DE VRAAG</span><span class="card-sparkle" aria-hidden="true">✳</span></span>
+        <span id="kaart-tekst" class="card-text"></span>
+        <span class="card-bottom"><span class="flip-icon" aria-hidden="true">↻</span><span id="kaart-hint">Klik om het antwoord te zien</span><span aria-hidden="true">↗</span></span>
+      </button>
+      <p id="kaart-status" class="sr-only" aria-live="polite"></p>
+
+      <div class="quiz-controls">
+        <button id="vorige" class="nav-button secondary" type="button"><span aria-hidden="true">←</span> Vorige</button>
+        <span class="controls-hint">EEN KAART TEGELIJK</span>
+        <button id="volgende" class="nav-button primary" type="button">Volgende <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+  </main>
+  <footer><span>GEMAAKT OM TE ONTHOUDEN <span aria-hidden="true">✦</span></span><span>OEFEN OP JE EIGEN TEMPO</span></footer>
+</body>
+</html>
